@@ -25,6 +25,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install pandas numpy scikit-learn joblib pytest
 
+      - name: Enforce sklearn version
+        run: |
+            pip install --force-reinstall scikit-learn==1.6.1
+
+      - name: Check sklearn version
+        run: |
+            python -c "import sklearn; print('Installed sklearn:', sklearn.__version__)"
+            pip show scikit-learn
+          
       - name: Run automated tests
         run: |
           python -m pytest tests/ -v
